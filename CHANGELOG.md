@@ -1,9 +1,14 @@
 # Changelog
 
-## Unreleased
+All notable changes to this project are documented in this file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/).
 
-First public version, prepared for the Nextcloud App Store.
+## [Unreleased]
 
+### Added
+
+- First public version, prepared for the Nextcloud App Store.
 - Restyles all of Nextcloud 35: rounded panels, Inter typeface, calm motion,
   light and dark.
 - Follows the instance's primary colour; tuned palette for Neutron violet

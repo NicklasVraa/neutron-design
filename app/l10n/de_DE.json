@@ -47,7 +47,8 @@
    "Neutron Design: %n Icon zum Ansehen",
    "Neutron Design: %n Icons zum Ansehen"
   ],
-  "Saved. Reload the page to see the change.": "Gespeichert. Laden Sie die Seite neu, um die Änderung zu sehen."
+  "Saved. Reload the page to see the change.": "Gespeichert. Laden Sie die Seite neu, um die Änderung zu sehen.",
+  "Neutron Design is off. Colour, logo and name belong to the theming settings above – reset them with ↺ for the standard Nextcloud look.": "Neutron Design ist aus. Farbe, Logo und Name gehören zu den Design-Einstellungen oben – mit ↺ setzen Sie sie auf den Nextcloud-Standard zurück."
  },
  "pluralForm": "nplurals=2; plural=(n != 1);"
 }

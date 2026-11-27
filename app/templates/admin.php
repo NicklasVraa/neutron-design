@@ -37,6 +37,9 @@ $preview = static fn (string $name): string => str_replace('NAME', rawurlencode(
 			data-key="self_heal" data-reload="1" <?php if ($_['heal']) { print_unescaped('checked'); } ?>>
 		<label for="neutron-heal"><?php p($l->t('Automatically add missing icons of new apps')); ?></label>
 	</p>
+	<p class="neutron-off-hint" id="neutron-off-hint" <?php if ($_['enabled']) { print_unescaped('hidden'); } ?>>
+		<?php p($l->t('Neutron Design is off. Colour, logo and name belong to the theming settings above – reset them with ↺ for the standard Nextcloud look.')); ?>
+	</p>
 	<p class="settings-hint" id="neutron-status" aria-live="polite"></p>
 
 	<h3 id="neutron-icons"><?php p($l->t('Automatically added icons')); ?></h3>

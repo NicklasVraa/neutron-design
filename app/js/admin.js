@@ -43,6 +43,11 @@
 			box.addEventListener('change', function () {
 				status.textContent = tr('Saving …')
 				post('/settings', { key: box.dataset.key, value: box.checked }).then(function () {
+					// Hinweis: Farbe, Logo und Name gehören zu den Design-Einstellungen von Nextcloud
+					const hint = document.getElementById('neutron-off-hint')
+					if (hint && box.dataset.key === 'enabled_design') {
+						hint.hidden = box.checked
+					}
 					if (box.dataset.reload) {
 						reloadToList()
 						return
