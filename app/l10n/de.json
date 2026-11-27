@@ -1,0 +1,53 @@
+{
+ "translations": {
+  "Neutron Design": "Neutron Design",
+  "A calm, modern look for all users. Light or dark is each user's choice under Personal settings → Appearance and accessibility. Colour, logo and name come from the settings above.": "Ruhiges, modernes Design für alle Benutzer. Hell oder dunkel wählt jeder selbst unter Persönliche Einstellungen → Design und Barrierefreiheit. Farbe, Logo und Name kommen aus den Einstellungen oben.",
+  "Neutron violet comes with finely tuned shades.": "Neutron-Violett hat eigens abgestimmte Farbtöne.",
+  "Set Neutron violet as primary colour": "Neutron-Violett als Primärfarbe setzen",
+  "Use Neutron Design": "Neutron Design verwenden",
+  "Also on the login page and public shares": "Auch auf der Anmeldeseite und bei öffentlichen Freigaben",
+  "Automatically add missing icons of new apps": "Fehlende Icons neuer Apps automatisch ergänzen",
+  "Automatically added icons": "Automatisch ergänzte Icons",
+  "Last checked: %s.": "Zuletzt geprüft: %s.",
+  "Neutron Design checks by itself whenever an app is installed or updated.": "Neutron Design prüft von selbst, sobald eine App installiert oder aktualisiert wird.",
+  "✔ Every interface icon has a Neutron counterpart – nothing to do.": "✔ Alle Bedien-Icons haben ein Neutron-Gegenstück – nichts zu tun.",
+  "Please review": "Bitte ansehen",
+  "No match – original kept": "Kein Gegenstück – Original",
+  "Automatic, certain": "Automatisch, sicher",
+  "Confirmed": "Bestätigt",
+  "Original kept": "Original behalten",
+  "Looks good": "Passt",
+  "Keep original": "Original behalten",
+  "Reset": "Zurücksetzen",
+  "Choose icon …": "Icon wählen …",
+  "Other …": "Anderes …",
+  "Lucide icon, e.g. trash-2": "Lucide-Icon, z. B. trash-2",
+  "Lucide icon for %s": "Lucide-Icon für %s",
+  "Apply": "Übernehmen",
+  "Without a Neutron icon (they show their own single-colour icon):": "Ohne Neutron-Symbol (zeigen ihr eigenes, einfarbiges Symbol):",
+  "Confirmed mappings": "Bestätigte Zuordnungen",
+  "In the format of %s – to be added to the design's built-in list.": "Im Format von %s – zum Übernehmen in die feste Liste des Designs.",
+  "Copy as JSON": "Als JSON kopieren",
+  "Saving …": "Wird gespeichert …",
+  "Saving failed.": "Speichern fehlgeschlagen.",
+  "Setting …": "Wird gesetzt …",
+  "Failed: {error}": "Fehlgeschlagen: {error}",
+  "Error {status}": "Fehler {status}",
+  "Copied ✓": "Kopiert ✓",
+  "Could not save the choice.": "Die Auswahl konnte nicht gespeichert werden.",
+  "Added automatically, please review: %s": "Automatisch ergänzt, bitte ansehen: %s",
+  "No match (original kept): %s": "Ohne Gegenstück (Original bleibt): %s",
+  "App icons without Neutron style: %s": "App-Icons ohne Neutron-Stil: %s",
+  "Settings icons without Neutron style: %s": "Einstellungs-Icons ohne Neutron-Stil: %s",
+  "_In addition, %n icon was added automatically._::_In addition, %n icons were added automatically._": [
+   "Außerdem wurde %n Icon sicher automatisch ergänzt.",
+   "Außerdem wurden %n Icons sicher automatisch ergänzt."
+  ],
+  "_Neutron Design: %n icon to review_::_Neutron Design: %n icons to review_": [
+   "Neutron Design: %n Icon zum Ansehen",
+   "Neutron Design: %n Icons zum Ansehen"
+  ],
+  "Saved. Reload the page to see the change.": "Gespeichert. Lade die Seite neu, um die Änderung zu sehen."
+ },
+ "pluralForm": "nplurals=2; plural=(n != 1);"
+}

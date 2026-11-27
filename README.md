@@ -1,0 +1,78 @@
+# Neutron Design
+
+A calm, modern look for all of Nextcloud: rounded shapes, the Inter typeface,
+Lucide icons and smooth motion, in light and dark.
+
+Neutron Design is a Nextcloud app (`neutron_theme`). It restyles the whole
+interface – every app, the settings and the login page – while your logo, name and
+primary colour stay yours (*Administration → Theming*).
+
+## Features
+
+- **One look across all apps** – rounded panels, consistent spacing and navigation.
+- **Your colour** – follows the instance's primary colour. Neutron violet
+  (`#6D4AFF`) comes with finely tuned shades and can be set with one click.
+- **Light and dark** – follows each user's choice, including system setting and
+  high contrast.
+- **Inter typeface, bundled** – nothing is loaded from external servers.
+- **Lucide icons** – interface, app, settings and file-type icons in one line-icon set.
+- **Fills its own gaps** – icons of newly installed apps are matched to Lucide
+  offline; uncertain matches are listed for review under *Administration → Theming*.
+- **Calm motion** – soft transitions; none at all with *reduced motion*.
+- **Installable** – the web app manifest covers the whole instance.
+- **English and German** (informal and formal).
+
+## Requirements
+
+Nextcloud 35.
+
+## Installation
+
+From the Nextcloud App Store (once published), or manually:
+
+```bash
+python3 build.py
+# copy build/neutron_theme into your Nextcloud's custom_apps/ (or apps/) folder
+occ app:enable neutron_theme
+```
+
+## Building
+
+```bash
+python3 build.py
+```
+
+Requires Python 3. The build
+
+1. generates the Neutron icons from Lucide (`icons/generate.py`),
+2. pre-computes a Material Design → Lucide table for all MDI icons (`icons/match.py`),
+3. assembles the app into `build/neutron_theme/` and `build/neutron_theme.tar.gz`.
+
+| Path | Content |
+|---|---|
+| `app/` | App sources: PHP, templates, JavaScript, translations (`l10n/`) |
+| `design/neutron.css` | The design itself (colours, layout, motion, Inter) |
+| `icons/` | Icon generator, curated mappings (`mdi-map.json`), vocabulary (`synonyms.json`) |
+| `icons/vendor/` | Lucide 0.460.0 (ISC) and Material Design Icons metadata 7.4.47 (Apache 2.0), build-time only |
+
+After changing JavaScript or routes, raise `<version>` in `app/appinfo/info.xml`
+and run `occ upgrade`; CSS changes are picked up automatically.
+
+## Commands
+
+```bash
+occ neutron:pruefen               # check icon coverage now
+occ neutron:pruefen --test-luecke # simulate a gap (tests the notification)
+```
+
+## Contributing
+
+Issues and pull requests are welcome. New icon mappings belong in
+`icons/mdi-map.json` (curated) – please describe where the icon appears.
+
+## Licence
+
+AGPL-3.0-or-later, see [LICENSE](LICENSE).
+
+Third-party: Lucide icons (ISC), Inter typeface (SIL Open Font License 1.1),
+Material Design Icons metadata (Apache 2.0, build-time only). See [NOTICE.md](NOTICE.md).
