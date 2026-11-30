@@ -7,6 +7,12 @@ Neutron Design is a Nextcloud app (`neutron_theme`). It restyles the whole
 interface – every app, the settings and the login page – while your logo, name and
 primary colour stay yours (*Administration → Theming*).
 
+![Files in Neutron Design, light](screenshots/files-light.jpg)
+
+| Dark | Calendar |
+|---|---|
+| ![Files, dark](screenshots/files-dark.jpg) | ![Calendar, dark](screenshots/calendar-dark.jpg) |
+
 ## Features
 
 - **One look across all apps** – rounded panels, consistent spacing and navigation.

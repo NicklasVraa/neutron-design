@@ -99,9 +99,14 @@ Icons: Lucide (ISC). Schrift: Inter (SIL Open Font License 1.1).
     <author mail="neutron.theme@gmail.com">Neutron Design</author>
     <namespace>NeutronTheme</namespace>
     <category>customization</category>
+    <website>https://github.com/neutron-theme/neutron-design</website>
     <bugs>https://github.com/neutron-theme/neutron-design/issues</bugs>
     <repository type="git">https://github.com/neutron-theme/neutron-design.git</repository>
+    <screenshot small-thumbnail="https://raw.githubusercontent.com/neutron-theme/neutron-design/main/screenshots/files-light.jpg">https://raw.githubusercontent.com/neutron-theme/neutron-design/main/screenshots/files-light.jpg</screenshot>
+    <screenshot>https://raw.githubusercontent.com/neutron-theme/neutron-design/main/screenshots/files-dark.jpg</screenshot>
+    <screenshot>https://raw.githubusercontent.com/neutron-theme/neutron-design/main/screenshots/calendar-dark.jpg</screenshot>
     <dependencies>
+        <php min-version="8.3" max-version="8.5"/>
         <nextcloud min-version="35" max-version="35"/>
     </dependencies>
     <background-jobs>
