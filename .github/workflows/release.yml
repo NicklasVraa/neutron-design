@@ -24,7 +24,7 @@ jobs:
     env:
       APP_ID: neutron_theme
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check that tag and app version match
         run: |

@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-11-30
+
+### Changed
+
+- New title image for the App Store listing.
+- Release workflow uses actions/checkout v5.
+
 ## [2.0.0] - 2026-11-30
 
 ### Added
@@ -21,5 +28,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Web app manifest for the whole instance.
 - English, German (informal and formal).
 
-[Unreleased]: https://github.com/neutron-theme/neutron-design/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/neutron-theme/neutron-design/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/neutron-theme/neutron-design/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/neutron-theme/neutron-design/releases/tag/v2.0.0
