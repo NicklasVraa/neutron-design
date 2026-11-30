@@ -1,0 +1,112 @@
+# Builds, signs and publishes a release when a tag like v2.0.0 is pushed.
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   APP_PRIVATE_KEY   content of neutron_theme.key  (never commit it)
+#   APP_CERTIFICATE   content of neutron_theme.crt
+#   APPSTORE_TOKEN    API token from apps.nextcloud.com (Account → API token)
+#
+# Optional repository variable:
+#   APPSTORE_PUBLISH  set to "false" to create the GitHub release without
+#                     announcing it in the App Store (for a dry run).
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      APP_ID: neutron_theme
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that tag and app version match
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VER=$(grep -oP '(?<=<version>)[^<]+' app/appinfo/info.xml)
+          echo "tag $TAG, info.xml $VER"
+          test "$TAG" = "$VER"
+
+      - name: Build
+        run: python3 build.py
+
+      - name: Write key and certificate
+        env:
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+          APP_CERTIFICATE: ${{ secrets.APP_CERTIFICATE }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/cert" && chmod 700 "$RUNNER_TEMP/cert"
+          printf '%s\n' "$APP_PRIVATE_KEY" > "$RUNNER_TEMP/cert/app.key"
+          printf '%s\n' "$APP_CERTIFICATE" > "$RUNNER_TEMP/cert/app.crt"
+          # key and certificate must belong together
+          test "$(openssl pkey -in "$RUNNER_TEMP/cert/app.key" -pubout | sha256sum)" = \
+               "$(openssl x509 -in "$RUNNER_TEMP/cert/app.crt" -noout -pubkey | sha256sum)"
+
+      - name: Sign app code (appinfo/signature.json)
+        run: |
+          # occ integrity:sign-app needs an installed Nextcloud – a throwaway one
+          docker run -d --name nc -e SQLITE_DATABASE=nc -e NEXTCLOUD_ADMIN_USER=ci \
+            -e NEXTCLOUD_ADMIN_PASSWORD="$(openssl rand -hex 16)" nextcloud:35-apache
+          for i in $(seq 1 60); do
+            docker exec -u www-data nc php occ status 2>/dev/null | grep -q "installed: true" && break
+            sleep 5
+          done
+          docker exec nc mkdir -p /tmp/sign
+          docker cp "build/$APP_ID" nc:/tmp/sign/
+          docker cp "$RUNNER_TEMP/cert/app.key" nc:/tmp/sign/app.key
+          docker cp "$RUNNER_TEMP/cert/app.crt" nc:/tmp/sign/app.crt
+          docker exec nc chown -R www-data: /tmp/sign
+          docker exec -u www-data nc php occ integrity:sign-app \
+            --path=/tmp/sign/$APP_ID --privateKey=/tmp/sign/app.key --certificate=/tmp/sign/app.crt
+          docker cp nc:/tmp/sign/$APP_ID/appinfo/signature.json "build/$APP_ID/appinfo/signature.json"
+          docker rm -f nc
+
+      - name: Package and sign archive
+        id: pkg
+        run: |
+          cd build
+          rm -f "$APP_ID.tar.gz"
+          tar --owner=0 --group=0 --exclude='.*' -czf "$APP_ID.tar.gz" "$APP_ID"
+          tar tzf "$APP_ID.tar.gz" | grep -q "^$APP_ID/appinfo/signature.json$"
+          SIG=$(openssl dgst -sha512 -sign "$RUNNER_TEMP/cert/app.key" "$APP_ID.tar.gz" | openssl base64 -A)
+          echo "signature=$SIG" >> "$GITHUB_OUTPUT"
+          rm -rf "$RUNNER_TEMP/cert"
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          awk -v v="$VER" '
+            $0 ~ "^## \\[" v "\\]" {on=1; next}
+            on && /^## \[/ {exit}
+            on {print}
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "build/$APP_ID.tar.gz" \
+            --title "Neutron Design ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md"
+
+      - name: Publish in the Nextcloud App Store
+        if: vars.APPSTORE_PUBLISH != 'false'
+        env:
+          APPSTORE_TOKEN: ${{ secrets.APPSTORE_TOKEN }}
+          SIGNATURE: ${{ steps.pkg.outputs.signature }}
+        run: |
+          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$APP_ID.tar.gz"
+          jq -n --arg d "$URL" --arg s "$SIGNATURE" '{download: $d, signature: $s, nightly: false}' > "$RUNNER_TEMP/body.json"
+          code=$(curl -sS -o "$RUNNER_TEMP/resp.txt" -w '%{http_code}' -X POST \
+            https://apps.nextcloud.com/api/v1/apps/releases \
+            -H "Authorization: Token $APPSTORE_TOKEN" -H "Content-Type: application/json" \
+            --data @"$RUNNER_TEMP/body.json")
+          cat "$RUNNER_TEMP/resp.txt"; echo
+          echo "App Store answered HTTP $code"
+          test "$code" = 200 -o "$code" = 201

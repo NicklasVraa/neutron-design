@@ -6,9 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-30
+
 ### Added
 
-- First public version, prepared for the Nextcloud App Store.
+- First public version in the Nextcloud App Store.
 - Restyles all of Nextcloud 35: rounded panels, Inter typeface, calm motion,
   light and dark.
 - Follows the instance's primary colour; tuned palette for Neutron violet
@@ -18,3 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   *Administration → Theming*; bell notification for items to review.
 - Web app manifest for the whole instance.
 - English, German (informal and formal).
+
+[Unreleased]: https://github.com/neutron-theme/neutron-design/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/neutron-theme/neutron-design/releases/tag/v2.0.0
