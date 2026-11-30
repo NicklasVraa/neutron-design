@@ -90,6 +90,8 @@ for base, _, files in sorted(os.walk(os.path.join(APP, "img"))):
             continue
         rel = os.path.relpath(os.path.join(base, fn), os.path.join(APP, "img")).replace(os.sep, "/")
         part = rel.split("/")
+        if len(part) == 1:                         # eigenes App-Symbol (img/app.svg), kein Ersatz
+            continue
         if part[0] == "core":                      # core/<ordner>/<datei>
             nc = "/core/img/" + "/".join(part[1:])
         else:                                      # apps/<app>/<datei>

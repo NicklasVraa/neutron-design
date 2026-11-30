@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Band verschwindet unter dem linken Balken (mit kleiner Fuge) -->
+    <mask id="m-band" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <rect x="10.5" y="7.5" width="17" height="49" rx="8.5" fill="#000"/>
+    </mask>
+    <!-- rechter Balken bekommt eine Fuge, wo das Band über ihn läuft -->
+    <mask id="m-right" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M19.5 16 L44.5 48" stroke="#000" stroke-width="16.5" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g fill="#fff">
+    <rect x="39" y="10" width="12" height="44" rx="6" mask="url(#m-right)"/>
+    <path d="M19.5 16 L44.5 48" stroke="#fff" stroke-width="11.5" stroke-linecap="round" fill="none" mask="url(#m-band)"/>
+    <rect x="13" y="10" width="12" height="44" rx="6"/>
+  </g>
+</svg>

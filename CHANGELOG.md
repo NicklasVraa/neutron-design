@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-11-30
+
+### Added
+
+- Own app icon (the Neutron "N") for the app list and settings.
+
 ## [2.0.1] - 2026-11-30
 
 ### Changed
@@ -28,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Web app manifest for the whole instance.
 - English, German (informal and formal).
 
-[Unreleased]: https://github.com/neutron-theme/neutron-design/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/neutron-theme/neutron-design/compare/v2.0.2...HEAD
+[2.0.2]: https://github.com/neutron-theme/neutron-design/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/neutron-theme/neutron-design/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/neutron-theme/neutron-design/releases/tag/v2.0.0
