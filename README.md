@@ -20,6 +20,9 @@ primary colour stay yours (*Administration → Theming*).
 - **One look across all apps** – rounded panels, consistent spacing and navigation.
 - **Your colour** – follows the instance's primary colour. Neutron violet
   (`#6D4AFF`) comes with finely tuned shades and can be set with one click.
+- **Optional colour palettes** – choose Nord under *Administration → Theming →
+  Neutron Design*. The default scheme follows the existing primary colour;
+  Nord changes interface colours without modifying the instance's branding.
 - **Light and dark** – follows each user's choice, including system setting and
   high contrast.
 - **Inter typeface, bundled** – nothing is loaded from external servers.
@@ -59,12 +62,28 @@ Requires Python 3. The build
 | Path | Content |
 |---|---|
 | `app/` | App sources: PHP, templates, JavaScript, translations (`l10n/`) |
-| `design/neutron.css` | The design itself (colours, layout, motion, Inter) |
+| `design/neutron.css` | Shared design (layout, semantic colour references, motion, Inter) |
+| `design/palettes/` | Default colour roles, tuned violet shades and optional palettes |
 | `icons/` | Icon generator, curated mappings (`mdi-map.json`), vocabulary (`synonyms.json`) |
 | `icons/vendor/` | Lucide 0.460.0 (ISC) and Material Design Icons metadata 7.4.47 (Apache 2.0), build-time only |
 
 After changing JavaScript or routes, raise `<version>` in `app/appinfo/info.xml`
 and run `occ upgrade`; CSS changes are picked up automatically.
+
+## Colour palettes
+
+Shared component styles use `--pn-*` colour roles and Nextcloud's existing
+colour variables. `design/palettes/default.css` provides the base values;
+`violet.css` preserves the primary-colour-dependent violet treatment. Other
+palette files are packaged automatically and loaded when selected in the
+admin settings. Register a new palette in `Settings::PALETTES` and supply
+light, dark and system-mode colour values only; do not duplicate component
+selectors. Unspecified roles retain the base values.
+
+Nord uses the [Nord palette](https://www.nordtheme.com/docs/colors-and-palettes/),
+with darker light-mode accent and status shades for legibility. High-contrast
+and forced-colours modes do not load Nord colours; they retain the existing
+base treatment. Native branding and file-type icon colours remain unchanged.
 
 ## Commands
 
