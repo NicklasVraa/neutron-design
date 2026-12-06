@@ -1,6 +1,8 @@
 /* Nord: https://www.nordtheme.com/docs/colors-and-palettes/
  * Polar Night, Snow Storm, Frost and Aurora. Accent and status shades are
- * adjusted for legibility. High-contrast modes keep the base palette.
+ * adjusted for legibility. Dark surfaces and subdued accents follow the
+ * colour-role choices in NovaOS-nord (https://github.com/NicklasVraa/NovaOS-nord-Theme).
+ * High-contrast modes keep the base palette.
  * Palettes define colour roles only, not component styles.
  */
 @media (forced-colors: none) {
@@ -35,66 +37,68 @@
     --color-primary-element-light-text: #2e3440;
   }
   body[data-theme-dark]:not([data-theme-light-highcontrast]):not([data-theme-dark-highcontrast]) {
-    --pn-shell: #2e3440;
-    --pn-panel: #3b4252;
-    --pn-panel-rgb: 59, 66, 82;
-    --pn-weak: #434c5e;
-    --pn-hover: color-mix(in srgb, var(--color-primary-element) 12%, transparent);
-    --pn-border: #4c566a;
-    --pn-text: #eceff4;
-    --pn-text-weak: #d8dee9;
+    --pn-shell: #2a2f3a;
+    --pn-panel: #2e3440;
+    --pn-panel-rgb: 46, 52, 64;
+    --pn-weak: #363c4b;
+    --pn-hover: #363c4b;
+    --pn-border: #1f232b;
+    --pn-text: #d8dee9;
+    --pn-text-weak: #98abb2;
     --pn-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
     --pn-on-accent: #2e3440;
-    --pn-secondary-glow: #b48ead;
+    --pn-secondary-glow: #4c566a;
+    --pn-folder-fill: #4c566a;
     --pn-overlay: rgba(46, 52, 64, .7);
     --pn-success: #a3be8c;
     --pn-warning: #ebcb8b;
     --pn-error: #e39ca4;
-    --color-primary: #88c0d0;
-    --color-primary-hover: #8fbcbb;
+    --color-primary: #a3b4be;
+    --color-primary-hover: #b6bcc8;
     --color-primary-text: #2e3440;
-    --color-primary-element: #88c0d0;
-    --color-primary-element-hover: #8fbcbb;
+    --color-primary-element: #98abb2;
+    --color-primary-element-hover: #a6b8bf;
     --color-primary-element-text: #2e3440;
     --color-primary-element-text-dark: #2e3440;
-    --color-primary-light: #434c5e;
+    --color-primary-light: #3f4758;
     --color-primary-light-hover: #4c566a;
-    --color-primary-light-text: #eceff4;
-    --color-primary-element-light: #434c5e;
+    --color-primary-light-text: #d8dee9;
+    --color-primary-element-light: #3f4758;
     --color-primary-element-light-hover: #4c566a;
-    --color-primary-element-light-text: #eceff4;
+    --color-primary-element-light-text: #d8dee9;
   }
   @media (prefers-color-scheme: dark) {
     body[data-theme-default]:not([data-theme-light-highcontrast]):not([data-theme-dark-highcontrast]),
     body#body-login:not([data-theme-light-highcontrast]):not([data-theme-dark-highcontrast]) {
-      --pn-shell: #2e3440;
-      --pn-panel: #3b4252;
-      --pn-panel-rgb: 59, 66, 82;
-      --pn-weak: #434c5e;
-      --pn-hover: color-mix(in srgb, var(--color-primary-element) 12%, transparent);
-      --pn-border: #4c566a;
-      --pn-text: #eceff4;
-      --pn-text-weak: #d8dee9;
+      --pn-shell: #2a2f3a;
+      --pn-panel: #2e3440;
+      --pn-panel-rgb: 46, 52, 64;
+      --pn-weak: #363c4b;
+      --pn-hover: #363c4b;
+      --pn-border: #1f232b;
+      --pn-text: #d8dee9;
+      --pn-text-weak: #98abb2;
       --pn-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
       --pn-on-accent: #2e3440;
-      --pn-secondary-glow: #b48ead;
+      --pn-secondary-glow: #4c566a;
+      --pn-folder-fill: #4c566a;
       --pn-overlay: rgba(46, 52, 64, .7);
       --pn-success: #a3be8c;
       --pn-warning: #ebcb8b;
       --pn-error: #e39ca4;
-      --color-primary: #88c0d0;
-      --color-primary-hover: #8fbcbb;
+      --color-primary: #a3b4be;
+      --color-primary-hover: #b6bcc8;
       --color-primary-text: #2e3440;
-      --color-primary-element: #88c0d0;
-      --color-primary-element-hover: #8fbcbb;
+      --color-primary-element: #98abb2;
+      --color-primary-element-hover: #a6b8bf;
       --color-primary-element-text: #2e3440;
       --color-primary-element-text-dark: #2e3440;
-      --color-primary-light: #434c5e;
+      --color-primary-light: #3f4758;
       --color-primary-light-hover: #4c566a;
-      --color-primary-light-text: #eceff4;
-      --color-primary-element-light: #434c5e;
+      --color-primary-light-text: #d8dee9;
+      --color-primary-element-light: #3f4758;
       --color-primary-element-light-hover: #4c566a;
-      --color-primary-element-light-text: #eceff4;
+      --color-primary-element-light-text: #d8dee9;
     }
   }
 }
