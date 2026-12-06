@@ -17,6 +17,8 @@ class Settings {
 	public const KEY_ENABLED = 'enabled_design';
 	public const KEY_GUEST = 'guest_pages';
 	public const KEY_HEAL = 'self_heal';
+	public const KEY_PALETTE = 'palette';
+	public const PALETTES = ['default' => 'Default (follow Nextcloud colour)', 'nord' => 'Nord'];
 
 	public function __construct(
 		private IAppConfig $appConfig,
@@ -34,6 +36,18 @@ class Settings {
 	/** Selbstheilung: fehlende Bedien-Icons automatisch ergänzen */
 	public function isHealEnabled(): bool {
 		return $this->appConfig->getValueBool(Application::APP_ID, self::KEY_HEAL, true);
+	}
+
+	public function getPalette(): string {
+		$value = $this->appConfig->getValueString(Application::APP_ID, self::KEY_PALETTE, 'default');
+		return array_key_exists($value, self::PALETTES) ? $value : 'default';
+	}
+
+	public function setPalette(string $value): void {
+		if (!array_key_exists($value, self::PALETTES)) {
+			throw new \InvalidArgumentException('unknown palette');
+		}
+		$this->appConfig->setValueString(Application::APP_ID, self::KEY_PALETTE, $value);
 	}
 
 	public function set(string $key, bool $value): void {
