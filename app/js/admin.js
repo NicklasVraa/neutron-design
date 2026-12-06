@@ -60,6 +60,23 @@
 			})
 		})
 
+		// --- Colour palette (instance-wide, independent of primary colour) ---
+		const palette = root.querySelector('#neutron-palette')
+		if (palette) {
+			const previous = palette.value
+			palette.addEventListener('change', function () {
+				palette.disabled = true
+				status.textContent = tr('Saving …')
+				post('/settings/palette', { value: palette.value }).then(function () {
+					location.reload()
+				}).catch(function () {
+					palette.value = previous
+					palette.disabled = false
+					status.textContent = tr('Saving failed.')
+				})
+			})
+		}
+
 		// --- Neutron-Violett als Primärfarbe setzen ---
 		const violet = document.getElementById('neutron-violet')
 		if (violet) {
