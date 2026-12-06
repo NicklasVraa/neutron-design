@@ -1,0 +1,66 @@
+/* ---------- Hell ---------- */
+body,
+body[data-theme-light],
+body[data-theme-light-highcontrast],
+body[data-theme-default] {
+  --pn-shell: #f4f2ef;            /* Header + Seitenleiste */
+  --pn-panel: #ffffff;            /* Inhaltsfläche */
+  --pn-weak: #f1eef9;
+  --pn-hover: color-mix(in srgb, var(--color-primary-element, #6d4aff) 8%, transparent);
+  --pn-border: #e6e3ee;
+  --pn-text: #0c0c14;
+  --pn-text-weak: #5c5958;
+  --pn-shadow: 0 1px 2px rgba(12,12,20,.06), 0 4px 16px rgba(12,12,20,.06);
+}
+
+/* ---------- Dunkel ---------- */
+body[data-theme-dark],
+body[data-theme-dark-highcontrast] {
+  --pn-shell: #16141c;
+  --pn-panel: #1f1d27;
+  --pn-weak: #2a2734;
+  --pn-hover: color-mix(in srgb, var(--color-primary-element, #8a6eff) 12%, transparent);
+  --pn-border: #34313f;
+  --pn-text: #f2f1f7;
+  --pn-text-weak: #a9a6b8;
+  --pn-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+}
+
+/* Systemeinstellung (Theme "Systemstandard") im Dunkelmodus */
+@media (prefers-color-scheme: dark) {
+  body[data-theme-default] {
+    --pn-shell: #16141c;
+    --pn-panel: #1f1d27;
+    --pn-weak: #2a2734;
+    --pn-hover: color-mix(in srgb, var(--color-primary-element, #8a6eff) 12%, transparent);
+    --pn-border: #34313f;
+    --pn-text: #f2f1f7;
+    --pn-text-weak: #a9a6b8;
+    --pn-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body#body-login {
+    --pn-shell: #16141c;
+    --pn-panel: #1f1d27;
+    --pn-weak: #2a2734;
+    --pn-hover: color-mix(in srgb, var(--color-primary-element, #8a6eff) 12%, transparent);
+    --pn-border: #34313f;
+    --pn-text: #f2f1f7;
+    --pn-text-weak: #a9a6b8;
+    --pn-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    --color-main-text: var(--pn-text);
+    --color-main-background: var(--pn-panel);
+  }
+}
+
+/* Shared defaults for component colour roles. */
+body {
+  --pn-on-accent: #fff;
+  --pn-secondary-glow: #c06bff;
+  --pn-overlay: rgba(12, 10, 20, 0.6);
+  --pn-success: #2fa46a;
+  --pn-error: #e5484d;
+  --pn-warning: #f08a24;
+}
