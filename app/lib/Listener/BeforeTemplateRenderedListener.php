@@ -61,8 +61,9 @@ class BeforeTemplateRenderedListener implements IEventListener {
 		}
 		// Bildersetzung (Pfad zur Laufzeit) und – nur bei Neutron-Violett – die abgestimmte Palette.
 		// getColorPrimary() berücksichtigt auch eine vom Benutzer selbst gewählte Farbe.
+		$palette = $this->settings->getPalette();
 		$parts = ['images'];
-		if (strtolower($this->defaults->getColorPrimary()) === self::VIOLET) {
+		if ($palette === 'default' && strtolower($this->defaults->getColorPrimary()) === self::VIOLET) {
 			$parts[] = 'violet';
 		}
 		foreach ($parts as $name) {
@@ -70,6 +71,9 @@ class BeforeTemplateRenderedListener implements IEventListener {
 			if ($href !== null) {
 				Util::addHeader('link', ['rel' => 'stylesheet', 'href' => $href]);
 			}
+		}
+		if ($palette !== 'default') {
+			$this->addStylesheet('neutron-palette-' . $palette);
 		}
 		// Selbstheilung: automatisch ergänzte Bedien-Icons, nur wenn vorhanden
 		$auto = $this->healer->version();
