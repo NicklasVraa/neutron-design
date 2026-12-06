@@ -13,9 +13,18 @@ $preview = static fn (string $name): string => str_replace('NAME', rawurlencode(
 <div id="neutron-theme-settings" class="section" data-preview-base="<?php p($_['previewBase']); ?>">
 	<h2><?php p($l->t('Neutron Design')); ?></h2>
 	<p class="settings-hint">
-		<?php p($l->t('A calm, modern look for all users. Light or dark is each user\'s choice under Personal settings → Appearance and accessibility. Colour, logo and name come from the settings above.')); ?>
+		<?php p($l->t('A calm, modern look for all users. Light or dark is each user\'s choice under Personal settings → Appearance and accessibility. Logo and name come from the settings above. The default palette follows the primary colour.')); ?>
 	</p>
-	<?php if (!$_['isViolet']) { ?>
+	<p>
+		<label for="neutron-palette"><?php p($l->t('Colour palette')); ?></label>
+		<select id="neutron-palette">
+			<?php foreach ($_['palettes'] as $value => $label) { ?>
+				<option value="<?php p($value); ?>" <?php if ($_['palette'] === $value) { print_unescaped('selected'); } ?>><?php p($l->t($label)); ?></option>
+			<?php } ?>
+		</select>
+	</p>
+	<p class="settings-hint"><?php p($l->t('An optional palette changes interface colours without changing your instance branding. High-contrast modes keep the base palette.')); ?></p>
+	<?php if ($_['palette'] === 'default' && !$_['isViolet']) { ?>
 		<p class="neutron-violet-row">
 			<span class="neutron-swatch" style="background: #6D4AFF" aria-hidden="true"></span>
 			<span><?php p($l->t('Neutron violet comes with finely tuned shades.')); ?></span>
