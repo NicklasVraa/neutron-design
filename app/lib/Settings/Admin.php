@@ -63,6 +63,8 @@ class Admin implements ISettings {
 			'guest' => $this->settings->isGuestEnabled(),
 			'heal' => $this->settings->isHealEnabled(),
 			'isViolet' => $this->adminPrimaryIsViolet(),
+			'palette' => $this->settings->getPalette(),
+			'palettes' => Settings::PALETTES,
 			'rows' => array_values($rows),
 			'apps' => $result['apps'] ?? [],
 			'settingsIcons' => $result['settings'] ?? [],
