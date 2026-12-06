@@ -1,0 +1,57 @@
+/* Existing finely tuned primary colours, used when Nextcloud's primary colour is #6d4aff. */
+body,
+body[data-theme-light],
+body[data-theme-light-highcontrast],
+body[data-theme-default] {
+  --color-primary: #6d4aff;
+  --color-primary-hover: #7c5cff;
+  --color-primary-text: #ffffff;
+  --color-primary-element: #6d4aff;
+  --color-primary-element-hover: #5b38f0;
+  --color-primary-element-text: #ffffff;
+  --color-primary-element-text-dark: #ffffff;
+  --color-primary-light: #ece8ff;
+  --color-primary-light-hover: #e1dbff;
+  --color-primary-light-text: #4a2fd1;
+  --color-primary-element-light: #ece8ff;
+  --color-primary-element-light-hover: #e1dbff;
+  --color-primary-element-light-text: #4a2fd1;
+}
+body[data-theme-dark],
+body[data-theme-dark-highcontrast] {
+  --color-primary: #8a6eff;
+  --color-primary-hover: #9b82ff;
+  --color-primary-text: #ffffff;
+  --color-primary-element: #7b5cff;
+  --color-primary-element-hover: #8a6eff;
+  --color-primary-element-text: #ffffff;
+  --color-primary-element-text-dark: #ffffff;
+  --color-primary-light: #2d2547;
+  --color-primary-light-hover: #372d58;
+  --color-primary-light-text: #c9bcff;
+  --color-primary-element-light: #2d2547;
+  --color-primary-element-light-hover: #372d58;
+  --color-primary-element-light-text: #c9bcff;
+}
+@media (prefers-color-scheme: dark) {
+  body[data-theme-default] {
+    --color-primary: #8a6eff;
+    --color-primary-element: #7b5cff;
+    --color-primary-element-hover: #8a6eff;
+    --color-primary-element-light: #2d2547;
+    --color-primary-element-light-hover: #372d58;
+    --color-primary-element-light-text: #c9bcff;
+    --color-primary-light: #2d2547;
+    --color-primary-light-text: #c9bcff;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body#body-login {
+    --color-primary: #8a6eff;
+    --color-primary-element: #7b5cff;
+    --color-primary-element-hover: #8a6eff;
+    --color-primary-element-light: #2d2547;
+    --color-primary-element-light-text: #c9bcff;
+  }
+}
