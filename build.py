@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = HERE
 SRC = os.path.join(HERE, "app")
 CSS_SRC = os.path.join(HERE, "design", "neutron.css")
+PALETTES = os.path.join(HERE, "design", "palettes")
 GEN = os.path.join(HERE, "icons")
 BUILD = os.path.join(HERE, "build")
 THEME = os.path.join(BUILD, "_icons")
@@ -21,7 +22,7 @@ IMG_WEB = "__NEUTRON_IMG__"
 # Teile, die nur bei Neutron-Violett als Primärfarbe gelten, stehen zwischen diesen
 # Markierungen und landen in css/neutron-violet.css (siehe E1 in plan-appstore.md).
 VIOLET = re.compile(r"/\* @violett-start \*/(.*?)/\* @violett-ende \*/", re.S)
-violet_parts = []
+violet_parts = [open(os.path.join(PALETTES, "violet.css"), encoding="utf-8").read().strip()]
 
 
 def split_violet(text):
@@ -54,7 +55,12 @@ css = css.replace(', eingebettet ----------', ' ----------', 1)
 css = css.replace('   Für die App "Custom CSS" (theming_customcss)\n', '   Teil der App "Neutron-Design" (neutron_theme)\n', 1)
 css = split_violet(css)
 with open(out("css/neutron.css"), "w", encoding="utf-8") as f:
-    f.write(css)
+    f.write(open(os.path.join(PALETTES, "default.css"), encoding="utf-8").read() + "\n" + css)
+
+# Optional palettes are colour definitions only; no layout or icon rules.
+for filename in sorted(os.listdir(PALETTES)):
+    if filename.endswith(".css") and filename not in ("default.css", "violet.css"):
+        shutil.copyfile(os.path.join(PALETTES, filename), out("css/neutron-palette-" + filename))
 
 # ---------- Icon-CSS ----------
 icons = open(os.path.join(THEME, "core/css/server.css"), encoding="utf-8").read()
