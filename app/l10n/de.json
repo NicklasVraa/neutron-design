@@ -1,7 +1,11 @@
 {
  "translations": {
   "Neutron Design": "Neutron Design",
-  "A calm, modern look for all users. Light or dark is each user's choice under Personal settings → Appearance and accessibility. Colour, logo and name come from the settings above.": "Ruhiges, modernes Design für alle Benutzer. Hell oder dunkel wählt jeder selbst unter Persönliche Einstellungen → Design und Barrierefreiheit. Farbe, Logo und Name kommen aus den Einstellungen oben.",
+  "A calm, modern look for all users. Light or dark is each user's choice under Personal settings → Appearance and accessibility. Logo and name come from the settings above. The default palette follows the primary colour.": "Ruhiges, modernes Design für alle Benutzer. Hell oder dunkel wählt jeder selbst unter Persönliche Einstellungen → Design und Barrierefreiheit. Logo und Name kommen aus den Einstellungen oben. Die Standardpalette folgt der Primärfarbe.",
+  "Colour palette": "Farbpalette",
+  "Default (follow Nextcloud colour)": "Standard (Nextcloud-Farbe übernehmen)",
+  "Nord": "Nord",
+  "An optional palette changes interface colours without changing your instance branding. High-contrast modes keep the base palette.": "Eine optionale Palette ändert die Farben der Oberfläche, ohne das Branding der Instanz zu ändern. Modi mit hohem Kontrast behalten die Basispalette.",
   "Neutron violet comes with finely tuned shades.": "Neutron-Violett hat eigens abgestimmte Farbtöne.",
   "Set Neutron violet as primary colour": "Neutron-Violett als Primärfarbe setzen",
   "Use Neutron Design": "Neutron Design verwenden",
