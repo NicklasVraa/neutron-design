@@ -5,6 +5,7 @@ declare(strict_types=1);
 return [
 	'routes' => [
 		['name' => 'settings#set', 'url' => '/settings', 'verb' => 'POST'],
+		['name' => 'settings#palette', 'url' => '/settings/palette', 'verb' => 'POST'],
 		['name' => 'settings#violet', 'url' => '/settings/violet', 'verb' => 'POST'],
 		['name' => 'images_css#get', 'url' => '/css/{name}.css', 'verb' => 'GET',
 			'requirements' => ['name' => 'images|violet']],
