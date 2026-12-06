@@ -278,8 +278,9 @@ FOLDER_SEL = (".files-list__row-icon .material-design-icon.folder-icon > svg, "
               ".recommendation .material-design-icon.folder-icon > svg")
 css.append(f"{FOLDER_SEL} {{ -webkit-mask: url(../img/filetypes/folder.svg) center / contain no-repeat !important; "
            "mask: url(../img/filetypes/folder.svg) center / contain no-repeat !important; "
-           "background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary-element) 70%, #fff), "
-           "var(--color-primary-element)) !important; }")
+           "background: var(--pn-folder-fill, linear-gradient(180deg, "
+           "color-mix(in srgb, var(--color-primary-element) 70%, #fff), "
+           "var(--color-primary-element))) !important; }")
 css.append(f"{FOLDER_SEL.replace(', ', ' > path, ')} > path {{ fill: transparent !important; }}")
 # Bei Neutron-Violett: das zweifarbige Original-Ordner-Icon (build-app.py -> neutron-violet.css)
 css.append("/* @violett-start */")
