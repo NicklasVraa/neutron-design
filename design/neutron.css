@@ -170,7 +170,7 @@ button.primary,
 input[type="submit"].primary,
 .primary:not(.app-menu-entry) {
   background-color: var(--color-primary-element) !important;
-  border-color: var(--color-primary-element) !important;
+  border-color: var(--pn-primary-button-border, var(--color-primary-element)) !important;
   color: var(--pn-on-accent) !important;
   border-radius: 8px !important;
   font-weight: 600;
