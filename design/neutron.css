@@ -12,99 +12,6 @@
    Für die App "Custom CSS" (theming_customcss)
    ========================================================= */
 
-/* ---------- Hell ---------- */
-body,
-body[data-theme-light],
-body[data-theme-light-highcontrast],
-body[data-theme-default] {
-  --pn-shell: #f4f2ef;            /* Header + Seitenleiste */
-  --pn-panel: #ffffff;            /* Inhaltsfläche */
-  --pn-weak: #f1eef9;
-  --pn-hover: color-mix(in srgb, var(--color-primary-element, #6d4aff) 8%, transparent);
-  --pn-border: #e6e3ee;
-  --pn-text: #0c0c14;
-  --pn-text-weak: #5c5958;
-  --pn-shadow: 0 1px 2px rgba(12,12,20,.06), 0 4px 16px rgba(12,12,20,.06);
-}
-
-/* ---------- Dunkel ---------- */
-body[data-theme-dark],
-body[data-theme-dark-highcontrast] {
-  --pn-shell: #16141c;
-  --pn-panel: #1f1d27;
-  --pn-weak: #2a2734;
-  --pn-hover: color-mix(in srgb, var(--color-primary-element, #8a6eff) 12%, transparent);
-  --pn-border: #34313f;
-  --pn-text: #f2f1f7;
-  --pn-text-weak: #a9a6b8;
-  --pn-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
-}
-
-/* Systemeinstellung (Theme "Systemstandard") im Dunkelmodus */
-@media (prefers-color-scheme: dark) {
-  body[data-theme-default] {
-    --pn-shell: #16141c;
-    --pn-panel: #1f1d27;
-    --pn-weak: #2a2734;
-    --pn-hover: color-mix(in srgb, var(--color-primary-element, #8a6eff) 12%, transparent);
-    --pn-border: #34313f;
-    --pn-text: #f2f1f7;
-    --pn-text-weak: #a9a6b8;
-    --pn-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
-  }
-}
-
-/* Primärfarbe: Neutron übernimmt die Farbe aus Verwaltung → Design. Ist sie
-   Neutron-Violett (#6D4AFF), lädt die App zusätzlich die fein abgestimmten Töne unten
-   (css/neutron-violet.css). Bei jeder anderen Farbe berechnet Nextcloud die Töne. */
-/* @violett-start */
-body,
-body[data-theme-light],
-body[data-theme-light-highcontrast],
-body[data-theme-default] {
-  --color-primary: #6d4aff;
-  --color-primary-hover: #7c5cff;
-  --color-primary-text: #ffffff;
-  --color-primary-element: #6d4aff;
-  --color-primary-element-hover: #5b38f0;
-  --color-primary-element-text: #ffffff;
-  --color-primary-element-text-dark: #ffffff;
-  --color-primary-light: #ece8ff;
-  --color-primary-light-hover: #e1dbff;
-  --color-primary-light-text: #4a2fd1;
-  --color-primary-element-light: #ece8ff;
-  --color-primary-element-light-hover: #e1dbff;
-  --color-primary-element-light-text: #4a2fd1;
-}
-body[data-theme-dark],
-body[data-theme-dark-highcontrast] {
-  --color-primary: #8a6eff;
-  --color-primary-hover: #9b82ff;
-  --color-primary-text: #ffffff;
-  --color-primary-element: #7b5cff;
-  --color-primary-element-hover: #8a6eff;
-  --color-primary-element-text: #ffffff;
-  --color-primary-element-text-dark: #ffffff;
-  --color-primary-light: #2d2547;
-  --color-primary-light-hover: #372d58;
-  --color-primary-light-text: #c9bcff;
-  --color-primary-element-light: #2d2547;
-  --color-primary-element-light-hover: #372d58;
-  --color-primary-element-light-text: #c9bcff;
-}
-@media (prefers-color-scheme: dark) {
-  body[data-theme-default] {
-    --color-primary: #8a6eff;
-    --color-primary-element: #7b5cff;
-    --color-primary-element-hover: #8a6eff;
-    --color-primary-element-light: #2d2547;
-    --color-primary-element-light-hover: #372d58;
-    --color-primary-element-light-text: #c9bcff;
-    --color-primary-light: #2d2547;
-    --color-primary-light-text: #c9bcff;
-  }
-}
-/* @violett-ende */
 
 /* ---------- Gemeinsame Basis ---------- */
 body,
@@ -115,7 +22,7 @@ body[data-theme-dark],
 body[data-theme-dark-highcontrast] {
   --font-face: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --color-main-background: var(--pn-panel);
-  --color-main-background-rgb: var(--pn-panel);
+  --color-main-background-rgb: var(--pn-panel-rgb, var(--pn-panel));
   --color-main-background-blur: var(--pn-panel);
   --color-main-text: var(--pn-text);
   --color-text-maxcontrast: var(--pn-text-weak);
@@ -264,7 +171,7 @@ input[type="submit"].primary,
 .primary:not(.app-menu-entry) {
   background-color: var(--color-primary-element) !important;
   border-color: var(--color-primary-element) !important;
-  color: #fff !important;
+  color: var(--pn-on-accent) !important;
   border-radius: 8px !important;
   font-weight: 600;
   box-shadow: none !important;
@@ -333,7 +240,7 @@ textarea:focus {
   box-shadow: var(--pn-shadow) !important;
 }
 .modal-mask {
-  background-color: rgba(12, 10, 20, 0.6) !important;
+  background-color: var(--pn-overlay) !important;
   backdrop-filter: blur(2px);
 }
 
@@ -733,7 +640,7 @@ button.primary:active,
 }
 .fc .fc-day-today .fc-daygrid-day-number {
   background: var(--color-primary-element) !important;
-  color: #fff !important;
+  color: var(--pn-on-accent) !important;
   border-radius: 999px !important;
   min-width: 24px;
   text-align: center;
@@ -767,38 +674,13 @@ button.primary:active,
 .template-section {
   background:
     radial-gradient(80% 90% at 10% 0%, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 65%),
-    radial-gradient(70% 80% at 100% 0%, color-mix(in srgb, #c06bff 14%, transparent), transparent 70%),
+    radial-gradient(70% 80% at 100% 0%, color-mix(in srgb, var(--pn-secondary-glow) 14%, transparent), transparent 70%),
     var(--pn-weak) !important;
   border: 1px solid var(--pn-border);
   border-radius: var(--pn-r-xl) !important;
 }
 
 /* ---------- Login-Seite: ein Kasten, Logo frei, Hell + Dunkel ---------- */
-/* @violett-start */
-@media (prefers-color-scheme: dark) {
-  body#body-login {
-    --color-primary: #8a6eff;
-    --color-primary-element: #7b5cff;
-    --color-primary-element-hover: #8a6eff;
-    --color-primary-element-light: #2d2547;
-    --color-primary-element-light-text: #c9bcff;
-  }
-}
-/* @violett-ende */
-@media (prefers-color-scheme: dark) {
-  body#body-login {
-    --pn-shell: #16141c;
-    --pn-panel: #1f1d27;
-    --pn-weak: #2a2734;
-    --pn-hover: color-mix(in srgb, var(--color-primary-element, #8a6eff) 12%, transparent);
-    --pn-border: #34313f;
-    --pn-text: #f2f1f7;
-    --pn-text-weak: #a9a6b8;
-    --pn-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
-    --color-main-text: var(--pn-text);
-    --color-main-background: var(--pn-panel);
-  }
-}
 body#body-login .wrapper {
   background: transparent !important;
   border: none !important;
@@ -852,9 +734,9 @@ body#body-login footer.guest-box {
   padding: 12px 16px !important;
   animation: pn-pop .18s cubic-bezier(.2,.8,.2,1);
 }
-.toastify.toast-success { border-left-color: #2fa46a !important; }
-.toastify.toast-error   { border-left-color: #e5484d !important; }
-.toastify.toast-warning { border-left-color: #f08a24 !important; }
+.toastify.toast-success { border-left-color: var(--pn-success) !important; }
+.toastify.toast-error   { border-left-color: var(--pn-error) !important; }
+.toastify.toast-warning { border-left-color: var(--pn-warning) !important; }
 
 /* ---------- Leere Seiten ---------- */
 .empty-content__icon {
