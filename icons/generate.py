@@ -106,6 +106,7 @@ APPS = {
     "apps/mail/img/mail": "mail",
     "apps/calendar/img/calendar": "calendar",
     "apps/contacts/img/app": "contact",
+    "apps/spreed/img/app": "messages-square",
     "apps/circles/img/circles": "users",
     "apps/activity/img/activity": "activity",
     "apps/integration_immich/img/app": "aperture",
