@@ -34,6 +34,15 @@ class SettingsController extends Controller {
 		return new JSONResponse(['ok' => true]);
 	}
 
+	public function palette(string $value): JSONResponse {
+		try {
+			$this->settings->setPalette($value);
+		} catch (\InvalidArgumentException) {
+			return new JSONResponse(['ok' => false], Http::STATUS_BAD_REQUEST);
+		}
+		return new JSONResponse(['ok' => true]);
+	}
+
 	/**
 	 * Neutron-Violett als Primärfarbe der Instanz setzen – nur auf ausdrücklichen
 	 * Klick des Admins (Verwaltung → Design). Über die Theming-App, damit deren
